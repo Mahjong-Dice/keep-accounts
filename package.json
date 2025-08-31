@@ -28,7 +28,9 @@
     "dev:rn": "npm run build:rn -- --watch",
     "dev:qq": "npm run build:qq -- --watch",
     "dev:jd": "npm run build:jd -- --watch",
-    "dev:quickapp": "npm run build:quickapp -- --watch"
+    "dev:quickapp": "npm run build:quickapp -- --watch",
+    "lint:css": "stylelint \"src/**/*.css\" --fix",
+    "optimize:css": "node scripts/optimize-css.js"
   },
   "browserslist": [
     "defaults and fully supports es6-module",
@@ -60,7 +62,6 @@
     "@tarojs/taro": "4.0.12",
     "@tarojs/taro-rn": "^4.0.12",
     "dotenv": "^16.5.0",
-    "expo": "~50.0.2",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

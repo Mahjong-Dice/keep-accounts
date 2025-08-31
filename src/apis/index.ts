@@ -1,5 +1,6 @@
 import Taro from "@tarojs/taro";
 import request from "./request";
+import { cloudUpdateProfile } from "./cloud";
 
 
 export const createUser = async (code: string, userInfo: any) => {
@@ -123,23 +124,85 @@ export const joinRoom = async (roomId: number, openid: string) => {
   }
 }
 
-/** 获取用户信息
+/** 获取用户信息（优化版 - 专为首页登录设计）
  * 
  * @returns 
  */
 export const getUserInfo = () => {
   return new Promise((resolve, reject) => {
-    Taro.getUserProfile({
-      desc: '用于完善用户资料', // 必须填写，会显示在授权弹窗中
-      success: (res) => {
-        // 获取成功，返回用户信息
-        resolve(res.userInfo);
-      },
-      fail: (err) => {
-        // 获取失败，返回错误信息
-        reject(err);
-      }
-    });
+    try {
+      console.log('开始获取用户信息 - 优化版v5.0 (首页登录专用)');
+      
+      // 获取当前openid
+      const openid = Taro.getStorageSync('openid');
+      console.log('当前用户openid:', openid);
+      
+      // 使用 Taro API 获取用户信息，提示明确说明需要同步微信头像昵称
+      Taro.getUserProfile({
+        desc: '需要同步您的微信头像和昵称', // 更明确的提示文案
+        lang: 'zh_CN',
+        success: (res) => {
+          console.log('获取用户信息成功 (wx.getUserProfile):', res.userInfo);
+          
+          // 构建完整的用户信息对象
+          const completeUserInfo = {
+            ...res.userInfo,
+            name: res.userInfo.nickName,
+            nickName: res.userInfo.nickName,
+            avatarUrl: res.userInfo.avatarUrl || '',
+            openid: openid || ''
+          };
+          
+          console.log('处理后的完整用户信息:', JSON.stringify(completeUserInfo, null, 2));
+          
+          // 同步更新本地存储
+          Taro.setStorageSync("userInfo", completeUserInfo);
+          console.log('已更新本地存储的用户信息');
+          
+          // 显示明确的成功提示
+          Taro.showToast({
+            title: '信息同步成功',
+            icon: 'success',
+            duration: 2000
+          });
+          
+          // 立即返回结果
+          resolve(completeUserInfo);
+          
+          // 异步更新云端信息
+          cloudUpdateProfile({
+            name: res.userInfo.nickName,
+            avatarUrl: res.userInfo.avatarUrl
+          }).then(cloudResult => {
+            console.log('自动更新云端用户信息成功:', cloudResult);
+          }).catch(cloudError => {
+            console.error('自动更新云端用户信息失败:', cloudError);
+          });
+        },
+        fail: (err) => {
+          console.error('获取用户信息失败 (wx.getUserProfile):', err);
+          
+          // 提供更明确的错误提示
+          Taro.showModal({
+            title: '授权失败',
+            content: '需要您授权同步微信头像和昵称才能使用完整功能',
+            showCancel: false
+          });
+          
+          reject(new Error('未获得授权'));
+        }
+      });
+    } catch (error) {
+      console.error('getUserInfo整体执行错误:', error);
+      
+      Taro.showModal({
+        title: '同步失败',
+        content: '获取用户信息时发生错误，请重试',
+        showCancel: false
+      });
+      
+      reject(error);
+    }
   });
 };
 

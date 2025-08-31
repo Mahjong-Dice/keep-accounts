@@ -18,38 +18,225 @@
     font-size: 14px;
 }
 
-/* 交易历史记录样式 */
+/* 积分历史记录样式 */
 .history-container {
-    padding: 20px;
-    background-color: #f8f9fa;
-    /* min-height: 100vh; */
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+    background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24rpx;
+    box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+    padding: 16rpx;
+    border: 1rpx solid rgba(0, 0, 0, 0.05);
+    /* 添加装饰元素 */
+    position: relative;
+}
+
+.history-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60rpx;
+    height: 4rpx;
+    background: linear-gradient(90deg, #ff9800, #f44336);
+    border-radius: 2rpx;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16rpx 20rpx;
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 16rpx;
+    position: relative;
+}
+
+.history-title {
+    font-size: 36rpx;
+    font-weight: 800;
+    color: #333;
+    position: relative;
+    text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #333 0%, #555 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1rpx;
+}
+
+.history-count {
+    font-size: 24rpx;
+    color: #555;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+    padding: 4rpx 16rpx;
+    border-radius: 30rpx;
+    box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+    font-weight: 500;
+    border: 1rpx solid rgba(0, 0, 0, 0.03);
 }
 
 .loading-text {
-    text-align: center;
-    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40rpx;
     color: #888;
-    font-size: 16px;
+    font-size: 28rpx;
 }
 
-.empty-text {
-    text-align: center;
-    padding: 50px 0;
-    color: #999;
-    font-size: 16px;
+.loading-spinner {
+    width: 60rpx;
+    height: 60rpx;
+    border: 4rpx solid rgba(76, 175, 80, 0.3);
+    border-radius: 50%;
+    border-top-color: #4caf50;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20rpx;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes slideInDown {
+    from { opacity: 0; transform: translateY(-20rpx); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10rpx); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(20rpx); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20rpx); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20rpx); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20rpx); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20rpx); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.history-header {
+    animation: slideInDown 0.5s ease-out;
 }
 
 .transaction-list {
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
+    animation: slideInUp 0.7s ease-out;
 }
 
 .transaction-item {
-    padding: 18px 20px;
-    border-bottom: 1px solid #efefef;
+    animation: slideInLeft 0.3s ease-out;
+    animation-fill-mode: both;
+}
+
+.transaction-item:nth-child(1) { animation-delay: 0.1s; }
+.transaction-item:nth-child(2) { animation-delay: 0.2s; }
+.transaction-item:nth-child(3) { animation-delay: 0.3s; }
+.transaction-item:nth-child(4) { animation-delay: 0.4s; }
+.transaction-item:nth-child(5) { animation-delay: 0.5s; }
+.transaction-item:nth-child(6) { animation-delay: 0.6s; }
+.transaction-item:nth-child(7) { animation-delay: 0.7s; }
+.transaction-item:nth-child(8) { animation-delay: 0.8s; }
+.transaction-item:nth-child(9) { animation-delay: 0.9s; }
+.transaction-item:nth-child(10) { animation-delay: 1.0s; }
+
+.empty-text {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.empty-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80rpx 0;
+    color: #888;
+    font-size: 30rpx;
+    /* 添加空状态动画 */
+    animation: bounceIn 0.8s ease-out;
+}
+
+.empty-icon {
+    font-size: 90rpx;
+    margin-bottom: 24rpx;
+    opacity: 0.7;
+    /* 添加图标动画 */
+    animation: bounceIn 0.6s ease-out;
+}
+
+.empty-tip {
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: #999;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    padding: 12rpx 24rpx;
+    border-radius: 32rpx;
+    box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+    border: 1rpx solid rgba(0, 0, 0, 0.03);
+    /* 添加提示动画 */
+    animation: slideInUp 0.4s ease-out;
+}
+
+.transaction-list {
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+    border-radius: 20rpx;
+    box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     position: relative;
+    border: 1rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.transaction-item {
+    padding: 24rpx 28rpx;
+    border-bottom: 1rpx solid #efefef;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+    /* 添加悬停效果 */
+    transform: translateX(0);
+}
+
+.transaction-item:hover {
+    transform: translateX(4rpx);
+    box-shadow: 2rpx 0 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.transaction-item:active {
+    background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f2 100%);
+    transform: scale(0.99);
 }
 
 .transaction-item:last-child {
@@ -59,7 +246,34 @@
 .transaction-main {
     display: flex;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10rpx;
+}
+
+.transaction-icon {
+    width: 80rpx;
+    height: 80rpx;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 24rpx;
+    box-shadow: 0 6rpx 16rpx rgba(76, 175, 80, 0.4);
+    border: 3rpx solid rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+    /* 添加图标悬停效果 */
+    transform: scale(1);
+}
+
+.transaction-item:active .transaction-icon {
+    transform: scale(0.95);
+}
+
+.transaction-icon-text {
+    color: white;
+    font-size: 36rpx;
+    text-shadow: 0 2rpx 3rpx rgba(0, 0, 0, 0.3);
+    font-weight: bold;
 }
 
 .transaction-info {
@@ -70,51 +284,108 @@
 }
 
 .transaction-names {
-    font-size: 16px;
+    font-size: 32rpx;
     color: #333;
-    font-weight: 500;
+    font-weight: 600;
+    text-shadow: 0 1rpx 1rpx rgba(0, 0, 0, 0.1);
+    /* 添加名称动画 */
+    transition: all 0.2s ease;
 }
 
 .transaction-amount {
-    font-size: 18px;
-    font-weight: bold;
-    color: #07c160;
+    font-size: 36rpx;
+    font-weight: 800;
+    text-shadow: 0 2rpx 3rpx rgba(0, 0, 0, 0.15);
+    /* 添加金额动画 */
+    transition: all 0.3s ease;
+    transform: scale(1);
+}
+
+.transaction-item:active .transaction-amount {
+    transform: scale(1.05);
+}
+
+.transaction-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 90rpx;
 }
 
 .transaction-time {
-    font-size: 13px;
-    color: #999;
+    font-size: 24rpx;
+    color: #888;
+    text-shadow: 0 1rpx 1rpx rgba(0, 0, 0, 0.05);
+}
+
+.transaction-desc {
+    font-size: 26rpx;
+    color: #555;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+    padding: 6rpx 20rpx;
+    border-radius: 24rpx;
+    max-width: 65%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: 0 3rpx 8rpx rgba(0, 0, 0, 0.08);
+    border: 1rpx solid rgba(0, 0, 0, 0.03);
+    /* 添加描述动画 */
+    transition: all 0.2s ease;
 }
 
 /* 适配暗黑模式 */
 @media (prefers-color-scheme: dark) {
     .history-container {
-        background-color: #1c1c1e;
+        background: linear-gradient(135deg, #2c2c2e 0%, #252527 100%);
+    }
+
+    .history-header {
+        border-bottom-color: #3a3a3c;
+    }
+
+    .history-title {
+        color: #e5e5e7;
+    }
+
+    .history-count {
+        color: #8e8e93;
+        background-color: #2c2c2e;
     }
 
     .transaction-list {
         background-color: #2c2c2e;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.2);
     }
 
     .transaction-item {
-        border-bottom: 1px solid #3a3a3c;
+        border-bottom-color: #3a3a3c;
+    }
+
+    .transaction-item:active {
+        background-color: #3a3a3c;
     }
 
     .transaction-names {
         color: #e5e5e7;
     }
 
-    .transaction-amount {
-        color: #34c759;
-    }
-
     .transaction-time {
         color: #8e8e93;
     }
 
+    .transaction-desc {
+        color: #8e8e93;
+        background-color: #3a3a3c;
+    }
+
     .loading-text,
     .empty-text {
+        color: #8e8e93;
+    }
+
+    .empty-tip {
+        background-color: #2c2c2e;
         color: #8e8e93;
     }
 }

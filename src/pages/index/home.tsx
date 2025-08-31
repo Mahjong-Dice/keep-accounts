@@ -1,20 +1,31 @@
 import { View, Text, Button } from "@tarojs/components";
-import { FC, useEffect, useState } from "react";
-import Taro from "@tarojs/taro"; // 新增：引入Taro
-import { getRoom, getUserInfo, joinRoom, login, createUser } from "@/apis";
+import { FC } from "react";
+import Taro from "@tarojs/taro";
+import { cloudCreateRoom, cloudJoinRoom } from "@/apis/cloud";
 
 import "../../styles/css/home.css";
 
-interface IHomeProps { }
+interface IHomeProps { 
+  isLoggedIn?: boolean;
+}
 
-export const Home: FC<IHomeProps> = () => {
-
+export const Home: FC<IHomeProps> = ({ isLoggedIn = false }) => {
   const handleJoinClick = async () => {
     try {
+      // 如果未登录，先提示登录
+      if (!isLoggedIn) {
+        Taro.showModal({
+          title: '提示',
+          content: '请先登录后再加入房间',
+          showCancel: false
+        });
+        return;
+      }
+      
       Taro.showLoading({
         title: '加入房间中...'
       });
-      // const openid = Taro.getStorageSync("openid");
+      
       const res: any = await Taro.showModal({
         title: '加入房间',
         content: '',
@@ -22,24 +33,13 @@ export const Home: FC<IHomeProps> = () => {
         placeholderText: '请输入房间ID',
         editable: true,
       });
+      
       if (res.confirm) {
         const roomId = res.content.trim();
-
-        const userInfo = await getUserInfo();
-        Taro.setStorageSync("userInfo", userInfo);
-
-        const loginRes = await Taro.login();
-        const { token, openid } = await createUser(loginRes.code, userInfo);
-        console.log("token", token);
-        if (token) {
-          Taro.setStorageSync("token", token);
-        }
+        
         // 加入房间
-        Taro.setStorageSync("openid", openid);
-        await joinRoom(+roomId, openid);
-
-        Taro.setStorageSync("token", token);
-
+        await cloudJoinRoom(roomId);
+        
         Taro.nextTick(async () => {
           await Taro.switchTab({
             url: "/pages/room/index",
@@ -48,7 +48,6 @@ export const Home: FC<IHomeProps> = () => {
             title: '加入房间成功',
             icon: 'success'
           });
-
         })
       }
     } catch (error) {
@@ -66,20 +65,42 @@ export const Home: FC<IHomeProps> = () => {
 
   const handleCreateClick = async () => {
     try {
+      // 如果未登录，先提示登录
+      if (!isLoggedIn) {
+        Taro.showModal({
+          title: '提示',
+          content: '请先登录后再创建房间',
+          showCancel: false
+        });
+        return;
+      }
+      
       Taro.showLoading({
         title: '创建房间中...'
       });
-      const userInfo = await getUserInfo();
-      Taro.setStorageSync("userInfo", userInfo);
-      await login();
+      
+      console.log('开始创建房间流程');
+      
+      // 创建房间
+      const roomResult = await cloudCreateRoom({ name: '傻子记账' });
+      console.log('创建房间成功:', roomResult);
+      
       Taro.switchTab({
         url: "/pages/room/index",
       });
-    } catch (error) {
-      console.log("用户拒绝授权", error);
+      
       Taro.showToast({
-        title: '用户拒绝授权',
-        icon: 'none'
+        title: '创建房间成功',
+        icon: 'success'
+      });
+      
+    } catch (error) {
+      console.error('创建房间失败:', error);
+      const errorMessage = error instanceof Error ? error.message : '创建房间失败';
+      Taro.showToast({
+        title: errorMessage,
+        icon: 'none',
+        duration: 3000
       });
     } finally {
       Taro.hideLoading();
@@ -88,34 +109,32 @@ export const Home: FC<IHomeProps> = () => {
 
   return (
     <View className="home">
-      <View className="logo">记</View>
-      <View className="title">骰子记账</View>
-      <Text className="desc">简单、便捷的多人记账工具</Text>
-      <View className="button-group">
-        <Button className="button" onClick={handleCreateClick}>
-          创建房间
-        </Button>
-        <Button className="button button-join" onClick={handleJoinClick}>
-          加入房间
-        </Button>
+      <View className="app-intro">
+        <View className="logo">记</View>
+        <View className="title">傻子记账</View>
+        <Text className="desc">简单、便捷的多人记账工具</Text>
+        
+        <View className="button-group">
+          <Button 
+            className="button" 
+            onClick={handleCreateClick}
+            disabled={!isLoggedIn}
+          >
+            创建房间
+          </Button>
+          <Button 
+            className="button button-join" 
+            onClick={handleJoinClick}
+            disabled={!isLoggedIn}
+          >
+            加入房间
+          </Button>
+        </View>
       </View>
-      {/* <RoomOfHistory /> */}
+      
+      {/* 移除了最近的房间区域，它将会显示在用户区域之后 */}
     </View>
   );
 };
 
-function RoomOfHistory() {
-  return (
-    <View className="his">
-      <Text className="his-title">最近的房间</Text>
-      <View className="his-item">
-        <View className="his-item-avator">聚</View>
-        <View className="his-item-content">
-          <Text className="his-item-title">聚餐AA</Text>
-          <Text className="his-item-desc">4人</Text>
-        </View>
-        <View className="arrow-right"></View>
-      </View>
-    </View>
-  );
-}
+export default Home;

@@ -28,6 +28,10 @@ export default defineConfig<'vite'>(async (merge, { command, mode }) => {
     },
     copy: {
       patterns: [
+        {
+          from: 'cloudfunctions',
+          to: 'dist/cloudfunctions'
+        }
       ],
       options: {
       }

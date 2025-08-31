@@ -1,0 +1,612 @@
+.profile-container {
+  padding: 40rpx;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  min-height: 100vh;
+  /* 添加背景装饰元素 */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 20%);
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 24rpx;
+  padding: 46rpx;
+  margin-bottom: 36rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4caf50, #2196f3, #ff9800);
+  border-radius: 2rpx;
+}
+
+.avatar-section {
+  margin-bottom: 30rpx;
+}
+
+.avatar-container {
+  position: relative;
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5rpx solid #ffffff;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.avatar-container:hover {
+  transform: scale(1.05);
+}
+
+.user-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4caf50, #2196f3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar-text {
+  color: #fff;
+  font-size: 64rpx;
+  font-weight: 800;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.avatar-edit-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.avatar-container:hover .avatar-edit-overlay,
+.avatar-container:active .avatar-edit-overlay {
+  opacity: 1;
+}
+
+.edit-text {
+  color: #fff;
+  font-size: 24rpx;
+}
+
+.user-info-section {
+  text-align: center;
+  width: 100%;
+}
+
+.user-name {
+  font-size: 38rpx;
+  font-weight: 800;
+  color: #333;
+  margin-bottom: 16rpx;
+  padding: 16rpx;
+  min-height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.name-input {
+  font-size: 38rpx;
+  font-weight: 800;
+  text-align: center;
+  border: 3rpx solid #4caf50;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.2);
+}
+
+.edit-hint {
+  font-size: 26rpx;
+  color: #888;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 36rpx;
+  width: 100%;
+}
+
+.save-button,
+.cancel-button {
+  flex: 1;
+  border-radius: 50rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.save-button::after,
+.cancel-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.save-button:active::after,
+.cancel-button:active::after {
+  left: 120%;
+}
+
+.save-button {
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  color: #fff;
+  box-shadow: 0 8rpx 20rpx rgba(76, 175, 80, 0.3);
+}
+
+.save-button:active {
+  background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.2);
+}
+
+.cancel-button {
+  background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.cancel-button:active {
+  background: linear-gradient(135deg, #e0e0e0 0%, #d0d0d0 100%);
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+}
+
+.profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 36rpx;
+  width: 100%;
+}
+
+.edit-button,
+.sync-button {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 3rpx solid #4caf50;
+  color: #4caf50;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  padding: 30rpx;
+  box-shadow: 0 6rpx 16rpx rgba(76, 175, 80, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.edit-button::after,
+.sync-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(76, 175, 80, 0.1);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.edit-button:active::after,
+.sync-button:active::after {
+  left: 120%;
+}
+
+.edit-button:active,
+.sync-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(76, 175, 80, 0.1);
+}
+
+.sync-button {
+  border-color: #2196f3;
+  color: #2196f3;
+  box-shadow: 0 6rpx 16rpx rgba(33, 150, 243, 0.2);
+}
+
+.sync-button::after {
+  background: rgba(33, 150, 243, 0.1);
+}
+
+.sync-button:active {
+  background: linear-gradient(135deg, #f0f8ff 0%, #e3f2fd 100%);
+  box-shadow: 0 4rpx 12rpx rgba(33, 150, 243, 0.1);
+}
+
+.room-actions {
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.sync-wechat-button {
+  width: 100%;
+  background: linear-gradient(135deg, #2196f3 0%, #1e88e5 100%);
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  padding: 30rpx;
+  border: none;
+  box-shadow: 0 8rpx 20rpx rgba(33, 150, 243, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.sync-wechat-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.sync-wechat-button:active::after {
+  left: 120%;
+}
+
+.sync-wechat-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(33, 150, 243, 0.2);
+}
+
+.sync-wechat-button:active {
+  background-color: #1976d2;
+}
+
+.sync-wechat-button[disabled] {
+  background: linear-gradient(135deg, #90caf9 0%, #64b5f6 100%);
+  color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4rpx 12rpx rgba(144, 202, 249, 0.2);
+}
+
+.delete-room-button {
+  width: 100%;
+  background: linear-gradient(135deg, #ff5722 0%, #e64a19 100%);
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+  padding: 30rpx;
+  box-shadow: 0 8rpx 20rpx rgba(255, 87, 34, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.delete-room-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.delete-room-button:active::after {
+  left: 120%;
+}
+
+.delete-room-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 4rpx 12rpx rgba(255, 87, 34, 0.2);
+}
+
+/* 按钮悬停效果 */
+.edit-button:active,
+.sync-button:active {
+  background-color: #f0f0f0;
+}
+
+.save-button:active {
+  background-color: #388e3c;
+}
+
+.delete-room-button:active {
+  background-color: #d84315;
+}
+
+/* 新增的编辑页面样式 */
+.profile-edit-container {
+  padding: 40rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.profile-edit-header {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-item {
+  width: 100%;
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+  text-align: left;
+}
+
+.input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 32rpx;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #4caf50;
+  outline: none;
+}
+
+.button-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.primary-button,
+.secondary-button,
+.cancel-button {
+  width: 100%;
+  padding: 25rpx;
+  border-radius: 15rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.primary-button {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+.primary-button:disabled {
+  background-color: #a5d6a7;
+}
+
+.secondary-button {
+  background-color: #2196f3;
+  color: #fff;
+}
+
+.cancel-button {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.primary-button:active {
+  background-color: #388e3c;
+}
+
+.secondary-button:active {
+  background-color: #1976d2;
+}
+
+.cancel-button:active {
+  background-color: #e0e0e0;
+}
+
+/* 在文件末尾添加动画相关样式 */
+
+/* 添加动画类 */
+.profile-header {
+  animation: slideInDown 0.6s ease-out;
+}
+
+.avatar-container {
+  animation: bounceIn 0.8s ease-out;
+}
+
+.user-name {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.edit-actions {
+  animation: slideInUp 0.7s ease-out;
+}
+
+.profile-actions {
+  animation: slideInUp 0.8s ease-out;
+}
+
+.room-actions {
+  animation: slideInUp 0.9s ease-out;
+}
+
+.save-button,
+.cancel-button,
+.edit-button,
+.sync-button,
+.sync-wechat-button,
+.delete-room-button {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+/* 响应式设计优化 */
+@media (max-width: 750rpx) {
+  .profile-container {
+    padding: 30rpx;
+  }
+  
+  .profile-header {
+    padding: 36rpx;
+    margin-bottom: 28rpx;
+  }
+  
+  .avatar-container {
+    width: 150rpx;
+    height: 150rpx;
+  }
+  
+  .user-name {
+    font-size: 34rpx;
+    margin-bottom: 12rpx;
+    padding: 12rpx;
+  }
+  
+  .name-input {
+    font-size: 34rpx;
+    padding: 16rpx;
+  }
+  
+  .edit-hint {
+    font-size: 24rpx;
+  }
+  
+  .edit-actions {
+    gap: 20rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .save-button,
+  .cancel-button {
+    height: 76rpx;
+    font-size: 30rpx;
+  }
+  
+  .profile-actions {
+    gap: 20rpx;
+    margin-bottom: 30rpx;
+  }
+  
+  .edit-button,
+  .sync-button {
+    font-size: 30rpx;
+    padding: 24rpx;
+  }
+  
+  .room-actions {
+    margin-top: 40rpx;
+    gap: 20rpx;
+  }
+  
+  .sync-wechat-button,
+  .delete-room-button {
+    font-size: 30rpx;
+    padding: 24rpx;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .profile-container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  }
+  
+  .profile-header {
+    background: linear-gradient(135deg, #2c2c2e 0%, #252527 100%);
+    border: 1rpx solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .user-name {
+    background: linear-gradient(135deg, #3a3a3c 0%, #2c2c2e 100%);
+    color: #e5e5e7;
+    border: 1rpx solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .name-input {
+    background: linear-gradient(135deg, #2c2c2e 0%, #252527 100%);
+    color: #e5e5e7;
+    border: 2rpx solid #4caf50;
+  }
+  
+  .edit-hint {
+    background: linear-gradient(135deg, #3a3a3c 0%, #2c2c2e 100%);
+    color: #8e8e93;
+  }
+  
+  .edit-button,
+  .sync-button {
+    background: linear-gradient(135deg, #3a3a3c 0%, #2c2c2e 100%);
+    border: 2rpx solid #4caf50;
+    color: #4caf50;
+  }
+  
+  .sync-button {
+    border: 2rpx solid #2196f3;
+    color: #2196f3;
+  }
+}

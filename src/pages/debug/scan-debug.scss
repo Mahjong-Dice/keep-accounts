@@ -1,0 +1,168 @@
+.scan-debug {
+  padding: 40rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40rpx;
+  
+  .title {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 15rpx;
+  }
+  
+  .subtitle {
+    font-size: 28rpx;
+    color: #7f8c8d;
+    line-height: 1.5;
+  }
+}
+
+.content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.section {
+  margin-bottom: 40rpx;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #34495e;
+  display: block;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 2rpx solid #ecf0f1;
+}
+
+.info-box {
+  background: #f8f9fa;
+  padding: 25rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #e9ecef;
+  
+  &.success {
+    background: #d4edda;
+    border-color: #c3e6cb;
+  }
+  
+  &.warning {
+    background: #fff3cd;
+    border-color: #ffeaa7;
+  }
+}
+
+.info-item {
+  font-size: 28rpx;
+  color: #495057;
+  display: block;
+  margin-bottom: 15rpx;
+  line-height: 1.5;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.param-label {
+  font-size: 26rpx;
+  color: #6c757d;
+  font-weight: bold;
+  display: block;
+  margin-top: 20rpx;
+  margin-bottom: 10rpx;
+  
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.param-value {
+  font-size: 24rpx;
+  color: #212529;
+  background: white;
+  padding: 15rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #dee2e6;
+  font-family: monospace;
+  word-break: break-all;
+  white-space: pre-wrap;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.debug-btn {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 15rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  
+  &.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+  }
+  
+  &.secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+  }
+  
+  &.info {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #2c3e50;
+    border: none;
+  }
+}
+
+.instruction-section, .troubleshoot-section {
+  background: #e7f3ff;
+  padding: 25rpx;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #007bff;
+  margin-bottom: 30rpx;
+}
+
+.troubleshoot-section {
+  background: #fff5f5;
+  border-left-color: #dc3545;
+}
+
+.instruction-list, .troubleshoot-list {
+  margin-top: 15rpx;
+}
+
+.instruction-item, .troubleshoot-item {
+  font-size: 26rpx;
+  color: #495057;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 12rpx;
+  padding-left: 20rpx;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

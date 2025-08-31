@@ -1,102 +1,338 @@
 .home {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 20rpx;
-  padding: 20rpx 40rpx;
+  padding-bottom: 60rpx;
+}
+
+.app-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 24rpx;
+  padding: 46rpx 36rpx 36rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.app-intro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4caf50, #2196f3, #ff9800);
+  border-radius: 2rpx;
 }
 
 .logo {
-  width: 160rpx;
-  height: 160rpx;
+  width: 130rpx;
+  height: 130rpx;
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  border-radius: 36rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.3);
+  font-size: 64rpx;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  border: 4rpx solid #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.logo:hover::after {
+  left: 120%;
+}
+
+.title {
+  color: #333;
+  font-size: 52rpx;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 16rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1rpx;
+}
+
+.desc {
+  color: #666;
+  font-size: 30rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+  font-weight: 500;
+}
+
+/* 用户区域样式 */
+.user-area {
+  margin-top: 60rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.user-avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 4rpx solid #e0e0e0;
+}
+
+.user-avatar-image {
+  width: 100%;
+  height: 100%;
+}
+
+.user-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4caf50, #2196f3);
+  color: #fff;
+  font-size: 60rpx;
+  font-weight: bold;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.login-button {
+  margin-top: 20rpx;
+  width: 300rpx;
+  height: 80rpx;
   background-color: #4caf50;
   border-radius: 40rpx;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 0 auto;
-  transition: background-color 0.3;
-  font-size: 72rpx;
-  font-bold: 700;
   color: #fff;
-}
-
-.title {
-  color: #333333;
-  font-size: 60rpx;
-  font-weight: bold;
-  text-align: center;
-}
-.desc {
-  color: #666666;
   font-size: 32rpx;
-  text-align: center;
-}
-
-.button-group {
-  margin-top: 80rpx;
-  display: flex;
-  flex-direction: column;
-  gap: 30rpx;
-}
-
-.button {
-  width: 100%;
-  height: 100rpx;
-  background-color: #4caf50;
-  border-radius: 20rpx;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
   transition: 
     background-color 0.2s,
     box-shadow 0.2s,
     transform 0.2s;
 }
 
-/* 按钮悬停和激活时的动效 */
-.button:hover,
-.button:active {
+.login-button:hover,
+.login-button:active {
   background-color: #388e3c;
   box-shadow: 0 4rpx 16rpx rgba(76, 175, 80, 0.2);
   transform: scale(1.04);
 }
+
+.button-group {
+  margin-top: 36rpx;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 36rpx;
+  width: 100%;
+}
+
+.button {
+  flex: 1;
+  height: 110rpx;
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  border-radius: 20rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 34rpx;
+  box-shadow: 0 6rpx 20rpx rgba(76, 175, 80, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.button:active::after {
+  left: 120%;
+}
+
+/* 按钮悬停和激活时的动效 */
+.button:hover,
+.button:active {
+  background: linear-gradient(135deg, #43a047 0%, #388e3c 100%);
+  box-shadow: 0 8rpx 24rpx rgba(76, 175, 80, 0.4);
+  transform: scale(1.05);
+}
+
+/* 禁用按钮样式 */
+.button[disabled] {
+  background-color: #cccccc;
+  color: #999999;
+  cursor: not-allowed;
+}
+
+.button[disabled]:hover,
+.button[disabled]:active {
+  background-color: #cccccc;
+  box-shadow: none;
+  transform: none;
+}
+
 .button-join {
-  background-color: #e7f5e9;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
   color: #4caf50;
+  border: 3rpx solid #4caf50;
+  box-shadow: 0 6rpx 20rpx rgba(76, 175, 80, 0.2);
+  font-weight: 800;
+}
+
+.button-join::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(76, 175, 80, 0.1);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.button-join:active::after {
+  left: 120%;
+}
+
+.button-join[disabled] {
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  color: #999;
+  border: 2rpx solid #ccc;
+}
+
+.recent-rooms {
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 24rpx;
+  padding: 36rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  margin-top: 40rpx;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.recent-rooms::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #ff9800, #f44336);
+  border-radius: 3rpx;
 }
 
 .his {
-  margin-top: 80rpx;
   display: flex;
   flex-direction: column;
   gap: 20rpx;
 }
+
 .his-title {
-  color: #666;
-  font-size: 30rpx;
+  color: #333;
+  font-size: 36rpx;
+  font-weight: 800;
+  margin-bottom: 16rpx;
+  padding-left: 16rpx;
+  border-left: 8rpx solid #4caf50;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .his-item {
   display: flex;
-  gap: 20rpx;
-  background-color: #f9f9f9;
-  padding: 30rpx;
-  border-radius: 10rpx;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  padding: 36rpx;
+  border-radius: 20rpx;
   align-items: center;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.his-item:hover {
+  transform: translateY(-6rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+}
+
+.his-item:hover {
+  transform: translateY(-4rpx);
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.1);
 }
 
 .his-item-avator {
-  width: 80rpx;
-  height: 80rpx;
-  background-color: #2196f3;
-  border-radius: 10rpx;
+  width: 90rpx;
+  height: 90rpx;
+  background: linear-gradient(135deg, #4caf50, #2196f3);
+  border-radius: 20rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 30rpx;
+  font-size: 36rpx;
+  font-weight: 800;
+  box-shadow: 0 6rpx 16rpx rgba(33, 150, 243, 0.3);
+  text-shadow: 0 2rpx 3rpx rgba(0, 0, 0, 0.2);
+  border: 3rpx solid #ffffff;
 }
 
 .his-item-content {
@@ -106,29 +342,123 @@
 }
 .his-item-title {
   color: #333;
-  font-size: 30rpx;
-  font-weight: bold;
+  font-size: 32rpx;
+  font-weight: 800;
+  text-shadow: 0 1rpx 1rpx rgba(0, 0, 0, 0.1);
 }
 .his-item-desc {
   color: #666;
-  font-size: 24rpx;
+  font-size: 26rpx;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+  font-weight: 500;
 }
 
 /* 新增右箭头样式 */
 .arrow-right {
   display: inline-block;
-  width: 10rpx;
-  height: 10rpx;
-  border-top: 4rpx solid #bbb;
-  border-right: 4rpx solid #bbb;
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 5rpx solid #bbb;
+  border-right: 5rpx solid #bbb;
   transform: rotate(45deg);
   margin-left: auto; /* 将箭头移到最右侧 */
-  margin-right: 10rpx;
-  transition: margin-right 0.2s, border-color 0.2s;
+  margin-right: 16rpx;
+  transition: all 0.3s ease;
+  opacity: 0.7;
 }
 
 /* 悬停时箭头右移并变色 */
 .his-item:hover .arrow-right {
-  margin-right: 0;
+  margin-right: 6rpx;
   border-color: #4caf50;
+  opacity: 1;
+  transform: rotate(45deg) scale(1.2);
+}
+
+/* 在文件末尾添加动画相关样式 */
+
+/* 添加动画类 */
+.app-intro {
+  animation: slideInDown 0.6s ease-out;
+}
+
+.logo {
+  animation: bounceIn 0.8s ease-out;
+}
+
+.button-group {
+  animation: slideInUp 0.7s ease-out;
+}
+
+.button {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.button:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+/* 响应式设计优化 */
+@media (max-width: 750rpx) {
+  .app-intro {
+    padding: 36rpx 28rpx 28rpx;
+    margin-bottom: 16rpx;
+  }
+  
+  .logo {
+    width: 110rpx;
+    height: 110rpx;
+    font-size: 52rpx;
+    margin-bottom: 16rpx;
+  }
+  
+  .title {
+    font-size: 44rpx;
+    margin-bottom: 8rpx;
+  }
+  
+  .desc {
+    font-size: 26rpx;
+  }
+  
+  .button-group {
+    margin-top: 28rpx;
+    gap: 24rpx;
+  }
+  
+  .button {
+    height: 90rpx;
+    font-size: 30rpx;
+  }
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .app-intro {
+    background: linear-gradient(135deg, #2c2c2e 0%, #252527 100%);
+    border: 1rpx solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .title {
+    color: #e5e5e7;
+  }
+  
+  .desc {
+    background: linear-gradient(135deg, #3a3a3c 0%, #2c2c2e 100%);
+    color: #8e8e93;
+  }
+  
+  .button {
+    background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+  }
+  
+  .button-join {
+    background: linear-gradient(135deg, #3a3a3c 0%, #2c2c2e 100%);
+    color: #4caf50;
+    border: 2rpx solid #4caf50;
+  }
 }

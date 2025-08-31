@@ -1,4 +1,4 @@
-/* 转账模态窗口样式 */
+/* 记分模态窗口样式 */
 .transfer-modal {
     position: fixed;
     top: 0;
@@ -14,25 +14,34 @@
 
 .transfer-content {
     width: 90%;
-    min-height: 480px;
-    background-color: #fff;
-    border-radius: 12px;
+    min-height: 520px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 12rpx 30rpx rgba(0, 0, 0, 0.2);
+    border: 1rpx solid rgba(0, 0, 0, 0.05);
 }
 
 .transfer-header {
-    padding: 24px;
+    padding: 30px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #f0f0f0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
 }
 
 .transfer-title {
-    font-size: 26px;
-    font-weight: bold;
+    font-size: 28px;
+    font-weight: 800;
+    color: #333;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #333 0%, #555 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .transfer-close {
@@ -41,88 +50,298 @@
 }
 
 .transfer-body {
-    padding: 30px;
+    padding: 36px;
     flex: 1;
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
 }
 
 .receiver-info {
     display: flex;
     align-items: center;
-    margin-bottom: 35px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    border-radius: 16px;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 }
 
 .receiver-avatar {
-    width: 70px;
-    height: 70px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    margin-right: 20px;
+    margin-right: 24px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.receiver-avatar:hover {
+    transform: scale(1.05);
 }
 
 .receiver-name {
-    font-size: 24px;
-    font-weight: bold;
+    font-size: 26px;
+    font-weight: 800;
+    color: #333;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
 }
 
 .amount-section {
-    margin-bottom: 30px;
-    margin-top: 20px;
+    margin-bottom: 36px;
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    border-radius: 16px;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 }
 
 .amount-label {
     display: block;
-    margin-bottom: 15px;
-    font-weight: 500;
-    font-size: 22px;
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 24px;
+    color: #333;
 }
 
 .amount-input-container {
     display: flex;
     align-items: center;
-    border-bottom: 1px solid #ddd;
-    padding-bottom: 15px;
-    margin-top: 10px;
+    border-bottom: 2px solid #4caf50;
+    padding-bottom: 18px;
+    margin-top: 12px;
+    transition: all 0.3s ease;
+}
+
+.amount-input-container:focus-within {
+    border-bottom-color: #2e7d32;
+    box-shadow: 0 2px 4px rgba(76, 175, 80, 0.2);
 }
 
 .currency-symbol {
-    font-size: 26px;
-    margin-right: 12px;
-    color: #333;
+    font-size: 28px;
+    margin-right: 16px;
+    color: #4caf50;
+    font-weight: bold;
 }
 
 .amount-input {
     flex: 1;
-    font-size: 26px;
+    font-size: 28px;
     border: none;
     outline: none;
-    height: 56px;
+    height: 60px;
+    color: #333;
+    font-weight: 600;
+    background: transparent;
+}
+
+.amount-input::placeholder {
+    color: #aaa;
 }
 
 .transfer-footer {
-    padding: 24px;
+    padding: 30px;
     display: flex;
     justify-content: space-between;
     border-top: 1px solid #f0f0f0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
 }
 
 .cancel-button,
 .confirm-button {
-    min-width: 38%;
-    padding: 6px 0;
-    border-radius: 4px;
+    min-width: 40%;
+    padding: 12px 0;
+    border-radius: 50px;
     text-align: center;
+    font-size: 26px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.cancel-button:active,
+.confirm-button:active {
+    transform: translateY(2rpx);
+    box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.05);
 }
 
 .cancel-button {
-    background-color: #f0f0f0;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
     color: #333;
+    border: 1px solid #ddd;
 }
 
 .confirm-button {
-    background-color: #07c160;
+    background: linear-gradient(135deg, #07c160 0%, #05a550 100%);
     color: white;
+    box-shadow: 0 6rpx 16rpx rgba(7, 193, 96, 0.3);
 }
 
 /* 禁用状态 */
 .confirm-button[disabled] {
     opacity: 0.6;
+}
+
+/* 多人记分特定样式 */
+.multi-transfer-modal .transfer-content {
+    min-height: 720px;
+    max-height: 90vh;
+    /* 添加装饰元素 */
+    position: relative;
+}
+
+.multi-transfer-modal .transfer-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, #07c160, #05a550);
+    border-radius: 2.5px;
+}
+
+.description-section {
+    margin-bottom: 36px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    border-radius: 16px;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.description-label {
+    display: block;
+    margin-bottom: 18px;
+    font-weight: 600;
+    font-size: 24px;
+    color: #333;
+}
+
+.description-input {
+    width: 100%;
+    height: 56px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 0 20px;
+    font-size: 26px;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.description-input:focus {
+    border-color: #4caf50;
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+}
+
+.members-selection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    border-radius: 16px;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.members-label {
+    font-weight: 600;
+    font-size: 24px;
+    color: #333;
+}
+
+.select-all {
+    color: #07c160;
+    font-size: 24px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.select-all:active {
+    transform: scale(0.95);
+}
+
+.members-list {
+    max-height: 380px;
+    overflow-y: auto;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.2s ease;
+    border-radius: 12px;
+}
+
+.member-item:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    padding: 20px 16px;
+}
+
+.member-checkbox {
+    width: 36px;
+    height: 36px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin-right: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.member-item.selected .member-checkbox {
+    background: linear-gradient(135deg, #07c160 0%, #05a550 100%);
+    border-color: #07c160;
+    transform: scale(1.05);
+}
+
+
+
+.checkbox-inner {
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.member-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-right: 20px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.member-item:active .member-avatar {
+    transform: scale(0.95);
+}
+
+.member-name {
+    font-size: 26px;
+    flex: 1;
+    font-weight: 600;
+    color: #333;
+}
+
+.selection-summary {
+    font-size: 24px;
+    color: #333;
+    text-align: right;
+    margin-top: 24px;
+    font-weight: 600;
+    padding: 16px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+    border-radius: 16px;
+    box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
 }

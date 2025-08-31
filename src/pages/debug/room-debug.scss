@@ -1,0 +1,249 @@
+.room-debug {
+  padding: 40rpx;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+  
+  .title {
+    font-size: 48rpx;
+    font-weight: bold;
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 20rpx;
+  }
+  
+  .subtitle {
+    font-size: 28rpx;
+    color: #7f8c8d;
+    line-height: 1.5;
+  }
+}
+
+.content {
+  background: white;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.input-section {
+  margin-bottom: 40rpx;
+}
+
+.input-group {
+  margin-bottom: 30rpx;
+  
+  .input-label {
+    font-size: 28rpx;
+    color: #34495e;
+    display: block;
+    margin-bottom: 15rpx;
+    font-weight: bold;
+  }
+  
+  .input-field {
+    width: 100%;
+    height: 80rpx;
+    border: 2rpx solid #ddd;
+    border-radius: 10rpx;
+    padding: 0 20rpx;
+    font-size: 28rpx;
+    background: #f8f9fa;
+    
+    &:focus {
+      border-color: #007bff;
+      background: white;
+    }
+  }
+}
+
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.debug-btn {
+  width: 100%;
+  height: 90rpx;
+  border-radius: 15rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  
+  &.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+  }
+  
+  &.secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+  }
+  
+  &.warning {
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    color: #8b4513;
+    border: none;
+  }
+  
+  &.info {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #2c3e50;
+    border: none;
+  }
+}
+
+.result-container {
+  margin-top: 40rpx;
+  padding: 30rpx;
+  border-radius: 15rpx;
+  background: #f8f9fa;
+  border: 2rpx solid #e9ecef;
+}
+
+.result-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #495057;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.result-type {
+  font-size: 26rpx;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 25rpx;
+  font-style: italic;
+}
+
+.success-result .status {
+  font-size: 30rpx;
+  color: #28a745;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.error-result .status {
+  font-size: 30rpx;
+  color: #dc3545;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.error-msg {
+  font-size: 28rpx;
+  color: #dc3545;
+  display: block;
+  margin-bottom: 10rpx;
+  background: #f8d7da;
+  padding: 15rpx;
+  border-radius: 8rpx;
+  border: 1rpx solid #f5c6cb;
+}
+
+.room-detail, .room-list {
+  background: white;
+  padding: 25rpx;
+  border-radius: 10rpx;
+  border: 1rpx solid #dee2e6;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 8rpx;
+  margin-top: 15rpx;
+  
+  &:first-child {
+    margin-top: 0;
+  }
+}
+
+.value {
+  font-size: 28rpx;
+  color: #212529;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 15rpx;
+  background: #e9ecef;
+  padding: 10rpx 15rpx;
+  border-radius: 6rpx;
+  word-break: break-all;
+}
+
+.room-item {
+  background: #f8f9fa;
+  padding: 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 15rpx;
+  border: 1rpx solid #e9ecef;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.room-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #495057;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.room-code, .room-id, .member-count {
+  font-size: 24rpx;
+  color: #6c757d;
+  display: block;
+  margin-bottom: 5rpx;
+}
+
+.members {
+  margin-top: 15rpx;
+}
+
+.member {
+  font-size: 24rpx;
+  color: #495057;
+  display: block;
+  margin-bottom: 5rpx;
+  padding-left: 20rpx;
+}
+
+.info-section {
+  margin-top: 40rpx;
+  padding: 30rpx;
+  background: #e7f3ff;
+  border-radius: 15rpx;
+  border-left: 6rpx solid #007bff;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #007bff;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.info-list {
+  .info-item {
+    font-size: 26rpx;
+    color: #495057;
+    line-height: 1.6;
+    display: block;
+    margin-bottom: 15rpx;
+    padding-left: 20rpx;
+  }
+}

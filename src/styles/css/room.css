@@ -1,44 +1,313 @@
 .room {
-  padding: 10rpx 40rpx 20rpx 40rpx;
+  padding: 30rpx 40rpx 20rpx 40rpx;
   display: flex;
   flex-direction: column;
   height: 100vh;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  position: relative;
+  overflow: hidden;
+  /* 添加背景装饰元素 */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 20%);
+}
+
+/* 用户区域 - 横向并列排列 */
+.user-area-horizontal {
+  display: flex;
+  flex-direction: row;
   gap: 20rpx;
+  overflow-x: auto;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+  /* 滚动优化 */
+  white-space: nowrap;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  /* 添加顶部装饰线 */
+  position: relative;
+}
+
+.user-area-horizontal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 6rpx;
+  background: linear-gradient(90deg, #4caf50, #2e7d32);
+  border-radius: 3rpx;
+}
+
+.user-area-horizontal::-webkit-scrollbar {
+  display: none; /* Chrome Safari */
+}
+
+.user-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 130rpx;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  margin: 2rpx;
+  /* 触摸反馈 */
+  cursor: pointer;
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+  transform: translateY(0);
+  /* 添加悬停效果 */
+  transform: translateY(0);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.user-item.current-user {
+  background: linear-gradient(135deg, #e8f5e9 0%, #d1e7d4 100%);
+  border: 2rpx solid #4caf50;
+  box-shadow: 0 8rpx 20rpx rgba(76, 175, 80, 0.3);
+  transform: translateY(-6rpx);
+  /* 添加发光效果 */
+  position: relative;
+}
+
+.user-item.current-user::after {
+  content: '';
+  position: absolute;
+  top: -4rpx;
+  left: -4rpx;
+  right: -4rpx;
+  bottom: -4rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.3) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.user-item:active {
+  transform: scale(0.96) translateY(2rpx);
+  opacity: 0.9;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+  border: 4rpx solid #ffffff;
+  background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+  object-fit: cover;
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  /* 添加头像悬停效果 */
+  transform: scale(1);
+}
+
+.user-item:active .user-avatar {
+  transform: scale(0.95);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.user-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  max-width: 120rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 1rpx 2rpx rgba(0, 0, 0, 0.1);
+  /* 添加名称动画 */
+  transition: all 0.2s ease;
+}
+
+.user-balance {
+  font-size: 24rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 245, 245, 0.95) 100%);
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 3rpx 8rpx rgba(0, 0, 0, 0.1);
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  min-width: 80rpx;
+  text-align: center;
+  /* 添加余额动画 */
+  transition: all 0.3s ease;
+}
+
+/* 添加分数标签样式 */
+.score-label {
+  font-size: 20rpx;
+  color: #666;
+  opacity: 0.7;
+  margin-left: 2rpx;
+}
+
+/* 用户余额悬停效果 */
+.user-item:hover .user-balance {
+  transform: scale(1.05);
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.15);
+}
+
+.owner-tag {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  font-size: 18rpx;
+  padding: 4rpx 10rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 3rpx 6rpx rgba(0, 0, 0, 0.25);
+  font-weight: bold;
+  z-index: 2;
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  text-shadow: 0 1rpx 1rpx rgba(0, 0, 0, 0.2);
 }
 
 .room-header {
   display: flex;
   flex-direction: column;
-  gap: 10rpx;
-  margin-bottom: 40rpx;
-  /* 新增 */
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  padding: 30rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+  /* 添加装饰元素 */
+  position: relative;
+}
+
+.room-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4caf50, #2196f3, #ff9800);
 }
 
 .room-info {
   display: flex;
   flex-direction: row;
-  gap: 10rpx;
+  gap: 24rpx;
   justify-content: space-between;
+  align-items: center;
+  margin-top: 12rpx;
+  padding: 16rpx 20rpx;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 3rpx 12rpx rgba(0, 0, 0, 0.08);
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
 }
 
 .room-title {
   font-size: 48rpx;
+  font-weight: 800;
   color: #333;
+  position: relative;
+  padding-bottom: 16rpx;
+  text-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #333 0%, #555 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  letter-spacing: 1rpx;
+}
+
+.room-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 80rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, #4caf50 0%, #2e7d32 100%);
+  border-radius: 2rpx;
+  box-shadow: 0 2rpx 4rpx rgba(76, 175, 80, 0.3);
 }
 
 .room-desc {
   font-size: 28rpx;
-  color: #666;
+  color: #555;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ebee 100%);
+  padding: 6rpx 16rpx;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.08);
+  font-weight: 500;
+  border: 1rpx solid rgba(0, 0, 0, 0.03);
+}
+
+.room-desc-label {
+  color: white;
+  padding: 4rpx 12rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  margin-right: 8rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.2);
+  font-weight: 500;
+}
+
+.room-desc-id {
+  background: linear-gradient(135deg, #4caf50 0%, #43a047 100%);
+}
+
+.room-desc-count {
+  background: linear-gradient(135deg, #2196f3 0%, #1e88e5 100%);
 }
 
 .room-body {
-  /* margin-top: 20rpx; */
-  /* 删除或注释掉这一行 */
   display: flex;
   min-height: 0;
   flex: 1;
-  gap: 40rpx;
+  gap: 24rpx;
   flex-direction: column;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  border-radius: 24rpx;
+  box-shadow: 0 6rpx 24rpx rgba(0, 0, 0, 0.15);
+  padding: 28rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  position: relative;
+  /* 添加装饰元素 */
+  position: relative;
+}
+
+.room-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background: linear-gradient(90deg, #2196f3, #4caf50);
+  border-radius: 2rpx;
 }
 
 .member-list {
@@ -53,44 +322,56 @@
 }
 
 .member-item {
-  /* background-color: #fbfbfb; */
-  /* border-radius: 20rpx; */
-  /* padding: 20rpx; */
-  /* 优化阴影：增加模糊度和透明度，让阴影更自然 */
-  /* box-shadow: 0 4rpx 10rpx 0 rgba(2, 2, 2, 0.08); */
   display: flex;
   align-items: center;
-  height: 100rpx;
-  /* width: 100%; */
+  height: 110rpx;
   border: 1rpx solid #eaeff7;
-  border-radius: 12rpx;
-  padding: 10rpx 12rpx;
-  gap: 10rpx;
-  /* border-radius: 20rpx; */
+  border-radius: 16rpx;
+  padding: 15rpx 20rpx;
+  gap: 15rpx;
+  background-color: #ffffff;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.member-item:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 1rpx 3rpx rgba(0, 0, 0, 0.03);
 }
 
 .member-tag {
-  font-size: 24rpx;
-  color: #999;
-  /* margin-left: 10rpx; */
+  font-size: 22rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 2rpx 10rpx;
+  border-radius: 6rpx;
+  margin-left: 8rpx;
 }
 
 .member-avator {
-  width: 100rpx;
-  height: 100rpx;
+  width: 90rpx;
+  height: 90rpx;
   border-radius: 50%;
-  margin-right: 20rpx;
+  margin-right: 16rpx;
+  border: 2rpx solid #e0e0e0;
+  background-color: #f0f0f0;
+  object-fit: cover;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
 }
 
 .member-name {
   font-size: 32rpx;
+  font-weight: 500;
   color: #333;
 }
 
-.member-banlance {
+.member-balance {
   font-size: 28rpx;
-  color: #4caf50;
+  font-weight: bold;
   margin-left: auto;
+  background-color: #f9f9f9;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
 }
 
 /* share */
@@ -101,68 +382,350 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  backdrop-filter: blur(5rpx);
+  -webkit-backdrop-filter: blur(5rpx);
 }
 
 .share-content {
   background-color: #fff;
-  border-radius: 16rpx;
+  border-radius: 24rpx;
   padding: 40rpx;
-  width: 80%;
-  max-width: 600rpx;
+  width: 85%;
+  max-width: 650rpx;
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease-out;
 }
 
 .share-title {
-  font-size: 32rpx;
+  font-size: 36rpx;
   font-weight: bold;
   margin-bottom: 20rpx;
+  color: #333;
+  position: relative;
+}
+
+.share-title:after {
+  content: '';
+  position: absolute;
+  bottom: -10rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #07c160;
+  border-radius: 2rpx;
 }
 
 .share-room-id {
-  font-size: 28rpx;
-  color: #666;
-  margin-bottom: 30rpx;
+  font-size: 30rpx;
+  color: #333;
+  margin: 25rpx 0;
+  background-color: #f5f7fa;
+  padding: 10rpx 25rpx;
+  border-radius: 30rpx;
+  font-weight: 500;
 }
 
-/* .qrcode-container {
+.qrcode-container {
   margin: 20rpx 0;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 300rpx;
   height: 300rpx;
-} */
+  position: relative;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  border-radius: 12rpx;
+  overflow: hidden;
+}
 
 .share-buttons {
   width: 100%;
-  margin-top: 30rpx;
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
 }
 
 .share-button,
+.copy-button,
 .close-button {
-  margin: 10rpx 0;
+  margin: 0;
   width: 100% !important;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.share-button:active,
+.copy-button:active,
+.close-button:active {
+  transform: scale(0.98);
+  opacity: 0.9;
 }
 
 .share-button {
-  background-color: #07c160;
+  background: linear-gradient(135deg, #07c160, #09ad56);
   color: white;
+  box-shadow: 0 4rpx 12rpx rgba(7, 193, 96, 0.3);
+}
+
+.copy-button {
+  background: linear-gradient(135deg, #1aad19, #18a118);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(26, 173, 25, 0.3);
 }
 
 .close-button {
-  background-color: #f2f2f2;
+  background-color: #f5f5f5;
   color: #333;
+  border: 1rpx solid #e0e0e0;
 }
 
-.share-room-button {
-  background-color: #07c160;
+.room-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 20rpx 0 40rpx 0;
+  width: 100%;
+}
+
+.share-room-button,
+.stats-room-button,
+.settlement-room-button {
+  flex: 1;
+  background: linear-gradient(135deg, #07c160, #0aad56);
   color: white;
-  margin-bottom: 20rpx;
+  margin: 0;
+  border-radius: 16rpx;
+  height: 90rpx;
+  font-weight: bold;
+  font-size: 28rpx;
+  box-shadow: 0 8rpx 16rpx rgba(7, 193, 96, 0.25);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-room-button {
+  background: linear-gradient(135deg, #2196f3, #1976d2);
+  box-shadow: 0 8rpx 16rpx rgba(33, 150, 243, 0.25);
+}
+
+.settlement-room-button {
+  background: linear-gradient(135deg, #ff9800, #f57c00);
+  box-shadow: 0 8rpx 16rpx rgba(255, 152, 0, 0.25);
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.share-room-button::after,
+.stats-room-button::after,
+.settlement-room-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(25deg);
+  transition: all 0.4s;
+}
+
+.share-room-button:active::after,
+.stats-room-button:active::after,
+.settlement-room-button:active::after {
+  left: 120%;
+}
+
+.share-room-button:active,
+.stats-room-button:active,
+.settlement-room-button:active {
+  transform: translateY(2rpx);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 60rpx;
+  /* 添加加载动画容器样式 */
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+  border-radius: 24rpx;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.loading-text {
+  font-size: 34rpx;
+  color: #555;
+  margin-top: 40rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 16rpx 36rpx;
+  border-radius: 36rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.12);
+  animation: pulse 1.5s infinite ease-in-out;
+  font-weight: 500;
+  border: 1rpx solid rgba(0, 0, 0, 0.05);
+  animation: pulse 1.5s infinite ease-in-out, slideInUp 0.5s ease-out;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.7; transform: scale(0.98); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0rpx); }
+  50% { transform: translateY(-20rpx); }
+  100% { transform: translateY(0rpx); }
+}
+
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20rpx); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.room-header {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.room-body {
+  animation: slideInUp 0.8s ease-out;
+}
+
+.user-area-horizontal {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.user-item {
+  animation: bounceIn 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.user-item:nth-child(1) { animation-delay: 0.1s; }
+.user-item:nth-child(2) { animation-delay: 0.2s; }
+.user-item:nth-child(3) { animation-delay: 0.3s; }
+.user-item:nth-child(4) { animation-delay: 0.4s; }
+.user-item:nth-child(5) { animation-delay: 0.5s; }
+.user-item:nth-child(6) { animation-delay: 0.6s; }
+.user-item:nth-child(7) { animation-delay: 0.7s; }
+.user-item:nth-child(8) { animation-delay: 0.8s; }
+.user-item:nth-child(9) { animation-delay: 0.9s; }
+.user-item:nth-child(10) { animation-delay: 1.0s; }
+
+/* 添加全局动画类 */
+.animated {
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+}
+
+.animated-slow {
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+.animated-fast {
+  animation-duration: 0.3s;
+  animation-fill-mode: both;
+}
+
+@keyframes slideIn {
+  0% { transform: translateY(20rpx); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInDown {
+  0% { transform: translateY(-20rpx); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInUp {
+  0% { transform: translateY(20rpx); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  0% { transform: translateX(-20rpx); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  0% { transform: translateX(20rpx); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
 }

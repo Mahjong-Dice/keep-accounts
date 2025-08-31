@@ -1,0 +1,220 @@
+.settlement-page {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+}
+
+.loading-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-icon {
+  font-size: 80rpx;
+  margin-bottom: 30rpx;
+  animation: spin 2s infinite linear;
+}
+
+.loading-text {
+  font-size: 32rpx;
+  color: #666;
+}
+
+.settlement-header {
+  margin-bottom: 40rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.settlement-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.settlement-subtitle {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.members-section {
+  margin-bottom: 40rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.members-scroll {
+  white-space: nowrap;
+  width: 100%;
+}
+
+.member-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #f8f9fa 0%, #f0f2f5 100%);
+  padding: 20rpx;
+  border-radius: 16rpx;
+  margin-right: 20rpx;
+  min-width: 160rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.member-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-bottom: 16rpx;
+  background-color: #f0f0f0;
+  border: 4rpx solid #ffffff;
+}
+
+.member-name {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140rpx;
+}
+
+.member-balance {
+  font-size: 32rpx;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.settlement-results {
+  margin-bottom: 40rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.no-results {
+  padding: 60rpx 0;
+  text-align: center;
+}
+
+.no-results-text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.results-list {
+  margin-bottom: 30rpx;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.result-users {
+  display: flex;
+  align-items: center;
+}
+
+.from-user, .to-user {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.transfer-arrow {
+  margin: 0 16rpx;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.transfer-amount {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.settlement-note {
+  padding: 24rpx;
+  background-color: #f8f8f8;
+  border-radius: 16rpx;
+  border-left: 8rpx solid #2196f3;
+}
+
+.note-text {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.settlement-actions {
+  margin-bottom: 40rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #ffffff 0%, #fdfdff 100%);
+  border-radius: 20rpx;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.settle-button {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+  font-weight: bold;
+  font-size: 32rpx;
+  padding: 8rpx 0;
+  border-radius: 50rpx;
+  width: 80% !important;
+  margin-bottom: 24rpx;
+  box-shadow: 0 6rpx 16rpx rgba(255, 152, 0, 0.3);
+}
+
+.settlement-warning {
+  font-size: 26rpx;
+  color: #ff5252;
+  display: block;
+}
+
+.back-section {
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.back-button {
+  background-color: #f5f5f5;
+  color: #333;
+  font-size: 30rpx;
+  border-radius: 50rpx;
+  width: 60% !important;
+  border: 1rpx solid #e0e0e0;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
